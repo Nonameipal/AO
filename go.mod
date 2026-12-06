@@ -1,4 +1,4 @@
-module github.com/Nonameipal/auth
+module github.com/Nonameipal/AO
 
 go 1.22
 

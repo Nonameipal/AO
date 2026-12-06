@@ -11,7 +11,7 @@
 **1. Зависимость**
 
 ```bash
-go get github.com/Nonameipal/auth@v1.0.0
+go get github.com/Nonameipal/AO@v1.0.1
 ```
 
 **2. Переменные окружения**
@@ -25,7 +25,7 @@ go get github.com/Nonameipal/auth@v1.0.0
 **3. Создать middleware при старте** (в `app.Run()`)
 
 ```go
-import "github.com/Nonameipal/auth"
+import auth "github.com/Nonameipal/AO"
 
 authMiddleware, err := auth.NewFromEnv(ctx)
 if err != nil {
@@ -137,6 +137,6 @@ Access-токен живёт 10 минут.
 
 - `Z` (v1.0.**1**) — исправления, ничего не ломают.
 - `Y` (v1.**1**.0) — новое без поломок (например, новое поле в токене).
-- `X` (v**2**.0.0) — ломающие изменения. Путь модуля тогда меняется на `github.com/Nonameipal/auth/v2`.
+- `X` (v**2**.0.0) — ломающие изменения. Путь модуля тогда меняется на `github.com/Nonameipal/AO/v2`.
 
-Обновление сервиса: `go get github.com/Nonameipal/auth@vX.Y.Z`.
+Обновление сервиса: `go get github.com/Nonameipal/AO@vX.Y.Z`.
