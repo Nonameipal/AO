@@ -22,8 +22,13 @@ type Claims struct {
 	SubDepartmentID *int64 `json:"subDepartmentId,omitempty"`
 	PositionID      int64  `json:"positionId"`
 	Role            string `json:"role"`
+	Roles map[string]string `json:"roles,omitempty"`
 }
 
 func (c *Claims) HasRole(roles ...string) bool {
 	return slices.Contains(roles, c.Role)
+}
+
+func (c *Claims) ServiceRole(service string) string {
+	return c.Roles[service]
 }

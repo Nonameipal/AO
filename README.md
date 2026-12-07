@@ -54,6 +54,14 @@ r.Handle("/api/documents/{id}", authMiddleware.RequireAuth(
 claims, _ := auth.ClaimsFromContext(r.Context())
 ```
 
+**6. Роль в своём сервисе** (с v1.1.0)
+
+```go
+role := claims.ServiceRole("currency") // "" — роли в сервисе нет
+```
+
+Роли выдаются в auth-service: `PUT /auth/employees/{id}/roles/{service}`. Новая роль попадает в токен при следующем обновлении, не позже чем через 10 минут.
+
 ### Ответы middleware
 
 | Ситуация | Код | Тело |
@@ -127,6 +135,7 @@ networks:
 | `departmentId`, `positionId` | int | отдел и должность |
 | `subDepartmentId` | int, может отсутствовать | подотдел |
 | `role` | string | `super_admin` или `basic` |
+| `roles` | object, может отсутствовать | роли в сервисах: `{"currency": "operator", "post": "admin"}` |
 | `iss`, `aud`, `exp`, `iat`, `jti` | | стандартные поля JWT |
 
 Access-токен живёт 10 минут.
