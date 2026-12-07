@@ -54,13 +54,16 @@ r.Handle("/api/documents/{id}", authMiddleware.RequireAuth(
 claims, _ := auth.ClaimsFromContext(r.Context())
 ```
 
-**6. Роль в своём сервисе** (с v1.1.0)
+**6. Роли в своём сервисе** (с v1.3.0)
+
+У сотрудника может быть несколько ролей в одном сервисе.
 
 ```go
-role := claims.ServiceRole("currency") // "" — роли в сервисе нет
+claims.HasServiceRole("currency", "compliance", "internal_audit") // есть хотя бы одна из ролей
+claims.ServiceRoles("onboarding")                                 // ["hr", "mentor"] или пусто
 ```
 
-Роли выдаются в auth-service: `PUT /auth/employees/{id}/roles/{service}`. Новая роль попадает в токен при следующем обновлении, не позже чем через 10 минут.
+Роли выдаются в auth-service: `POST /auth/employees/{id}/roles/{service}`. Новая роль попадает в токен при следующем обновлении, не позже чем через 10 минут.
 
 ### Ответы middleware
 
@@ -135,7 +138,7 @@ networks:
 | `departmentId`, `positionId` | int | отдел и должность |
 | `subDepartmentId` | int, может отсутствовать | подотдел |
 | `role` | string | `super_admin` или `basic` |
-| `roles` | object, может отсутствовать | роли в сервисах: `{"currency": "operator", "post": "admin"}` |
+| `roles` | object, может отсутствовать | роли в сервисах: `{"currency": ["operator"], "onboarding": ["hr", "mentor"]}` |
 | `iss`, `aud`, `exp`, `iat`, `jti` | | стандартные поля JWT |
 
 Access-токен живёт 10 минут.
