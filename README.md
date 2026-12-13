@@ -65,6 +65,12 @@ claims.ServiceRoles("onboarding")                                 // ["hr", "men
 
 Роли выдаются в auth-service: `POST /auth/employees/{id}/roles/{service}`. Новая роль попадает в токен при следующем обновлении, не позже чем через 10 минут.
 
+Общей роли `basic` нет (с v1.4.0): токен получает любой, кто вошёл, а доступ к сервису даёт только роль этого сервиса. Тип аккаунта — `claims.AccountType` (`auth.AccountAD`, `auth.AccountHR`, `auth.AccountCandidate`), например чат не пускает кандидатов:
+
+```go
+if claims.AccountType == auth.AccountCandidate { /* 403 */ }
+```
+
 ### Ответы middleware
 
 | Ситуация | Код | Тело |
@@ -135,10 +141,11 @@ networks:
 | `employeeId` | int | ID сотрудника |
 | `login` | string | логин |
 | `firstName`, `lastName`, `email` | string | ФИО и почта |
-| `departmentId`, `positionId` | int | отдел и должность |
+| `departmentId`, `positionId` | int | отдел и должность; `0`, если ещё не заданы |
 | `subDepartmentId` | int, может отсутствовать | подотдел |
-| `role` | string | `super_admin` или `basic` |
+| `role` | string, может отсутствовать | `super_admin`; у остальных поля нет |
 | `roles` | object, может отсутствовать | роли в сервисах: `{"currency": ["operator"], "onboarding": ["hr", "mentor"]}` |
+| `accountType` | string | `ad` — вход через AD, `hr` — аккаунт HR, `candidate` — кандидат Onboarding (с v1.4.0) |
 | `iss`, `aud`, `exp`, `iat`, `jti` | | стандартные поля JWT |
 
 Access-токен живёт 10 минут.

@@ -11,6 +11,12 @@ const (
 	RoleBasic      = "basic"
 )
 
+const (
+	AccountAD        = "ad"
+	AccountHR        = "hr"
+	AccountCandidate = "candidate"
+)
+
 type Claims struct {
 	jwt.RegisteredClaims
 	EmployeeID      int64               `json:"employeeId"`
@@ -21,8 +27,9 @@ type Claims struct {
 	DepartmentID    int64               `json:"departmentId"`
 	SubDepartmentID *int64              `json:"subDepartmentId,omitempty"`
 	PositionID      int64               `json:"positionId"`
-	Role            string              `json:"role"`
+	Role            string              `json:"role,omitempty"`
 	Roles           map[string][]string `json:"roles,omitempty"`
+	AccountType     string              `json:"accountType,omitempty"`
 }
 
 func (c *Claims) HasRole(roles ...string) bool {
